@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Homework - Two-Tier Web App</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    button { margin: 6px 6px 6px 0; padding: 10px 14px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 14px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes Homework (kqw253)</h1>
+  <p>Two-Tier Web Application: Nginx Frontend + Python Backend</p>
+
+  <div>
+    <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+    <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+    <button onclick="callApi('/api/compute?seconds=3')">Run Compute (/api/compute?seconds=3)</button>
+  </div>
+
+  <h3>Response:</h3>
+  <pre id="output">Click a button to test the Python backend...</pre>
+
+  <script>
+    async function callApi(url) {
+      const out = document.getElementById('output');
+      out.textContent = 'Loading ' + url + '...';
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error: ' + err;
+      }
+    }
+  </script>
+</body>
+</html>
